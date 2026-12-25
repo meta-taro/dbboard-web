@@ -155,7 +155,7 @@ Append-only log of significant technical decisions. Each entry: date, decision, 
 
 ## 2026-06-03 — Multi-language UI support (Stage 1, 11 locales)
 
-**Context.** The desktop sibling shipped Stage 1 multilingual UI on the same day (desktop ADR-0015, commits `6a804fe` / `b00c627` / `f6f5107`), covering English, Japanese, Korean, both Chinese variants, and the major EU + Brazilian + Russian locales. The maintainer asked for a matching surface on `dbboard-web` so the two clients stay branding-parallel — a user who switches from desktop to web should not lose their language.
+**Context.** The desktop sibling shipped Stage 1 multilingual UI on the same day (desktop ADR-0015, commits `6a804fe` / `b00c627` / `f6f5107`), covering English, Japanese, Korean, both Chinese variants, and the major EU + Brazilian + Russian locales. The goal is a matching surface on `dbboard-web` so the two clients stay branding-parallel — a user who switches from desktop to web should not lose their language.
 
 The HTTP contract (`docs/api-contract.md`) is shared with desktop. Translating error envelope text on the wire would create contract drift, so this decision is strictly a presentation concern on `apps/web`. The desktop ADR-0015 makes the same scope cut and explicitly says "translation drift between desktop and web is acceptable: each surface owns its own .ftl (or web equivalent)."
 
@@ -1522,8 +1522,7 @@ order sort apart because their text does.
 ## 2026-08-12 — Cut `v0.1.0`; the version tracks installability, not feature count
 
 **Context.** The desktop-parity programme closed with rung 9 on 2026-08-11.
-The maintainer asked for a version to be cut at that break and for work to
-pause afterwards. The repository had no tags, no `CHANGELOG.md`, and
+A version is cut at that break and work pauses afterwards. The repository had no tags, no `CHANGELOG.md`, and
 `"version": "0.0.0"` in all three `package.json` files — 212 commits with no
 released state and `main` still the empty root commit.
 
@@ -1647,3 +1646,27 @@ succeed, on different address families, so there was no error and nothing on 300
   `anthropic` as the only AI kind after the OpenAI provider shipped, and the
   README called `.env.example` a file that "lands with the first adapter
   implementation" — the adapters have all landed.
+
+## 2026-12-25 — No provenance in comments or commit messages
+
+**Context.** A sibling public repository published, for about six weeks,
+source comments naming the person a change was made for. Its word scan
+reported green throughout, because no list was configured and the scan
+skipped. Commit messages are the more durable place: public on push, and
+kept by history after any fix.
+
+**Decision.** `scripts/write-guard.mjs` is the same file as in the desktop
+repository (its ADR-0198), so one fix serves both. It refuses listed words
+and attribution phrases in agent edits (Claude Code `PreToolUse`,
+`.claude/settings.json`), in the staged diff (pre-commit) and in the message
+(commit-msg). It requires a body saying why, and one `Comment intent:` line
+for every comment a commit adds. CI (`pii-scan.yml`) runs its tests, scans
+the tracked files, and checks each commit a push or pull request
+introduces, including commits made on GitHub. The word list stays outside
+the repository: `~/.claude/deny-words.txt`, and `OSS_DENY_WORDS` in CI. On
+this repository an empty list fails.
+
+**Consequences.** Every commit needs a body, and a commit that adds comments
+also lists them. Existing attributions were reworded (this log twice, the
+parity ledger, the roadmap, the status note twice, the README). History is
+not rewritten; one old commit message still carries a listed word.

@@ -33,6 +33,11 @@ export default tseslint.config(
     },
   },
   {
+    // Root scripts run under Node, not in a bundler that supplies its globals.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { globals: { process: "readonly" } },
+  },
+  {
     // NestJS DI reads constructor parameter types at runtime via the
     // design:paramtypes metadata SWC emits. Converting those imports
     // to `import type` makes TypeScript elide the class reference and

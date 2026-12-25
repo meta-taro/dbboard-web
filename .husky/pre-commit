@@ -6,3 +6,6 @@ pnpm exec lint-staged
 # (lint-staged rewrites and re-stages formatted files). --reveal is local-only:
 # the developer needs to see what tripped; a public CI log must not.
 sh scripts/pii-scan.sh --staged --reveal
+
+# Names and attribution from the out-of-repo word list.
+node scripts/write-guard.mjs staged

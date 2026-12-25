@@ -1,5 +1,8 @@
 set -e
 
+# An empty word list fails here instead of letting every scan skip.
+node scripts/write-guard.mjs require-list
+
 # Full verification chain before any code leaves the developer machine.
 pnpm -r typecheck
 pnpm -r lint

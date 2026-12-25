@@ -175,7 +175,7 @@ Pluggable interface for AI-assisted SQL generation and explanation.
 ## Desktop-parity programme — rungs 0-8 (2026-08-04 … 2026-08-10, done)
 
 Not a phase. The numbered phases above are web's own plan; this programme is the answer to a
-different question the maintainer asked — how close to the desktop client's spec can the browser
+different question — how close to the desktop client's spec can the browser
 client get. Every desktop ADR was classified as a **shared surface** (must byte-mirror), a
 **portable feature** (mirror the behaviour, not the code) or **not portable** (a browser has no
 OS keychain, no local process, no filesystem it owns), then ordered into eight rungs by what

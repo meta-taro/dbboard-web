@@ -94,6 +94,18 @@ pnpm lint && pnpm typecheck && pnpm test:run
 
   Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
 
+- The body is required and says **why** the change is needed. Who asked for it
+  is not a reason and is never written: no names, no roles, no "at the request
+  of". A commit that adds code comments lists each one under
+  `Comment intent:` (or `コメントの意図:`), one `- path:line: why` per comment.
+- A comment says only what the code cannot: a constraint, a trap, something
+  left out on purpose, an outside specification. Never who asked, never a date
+  or a change history.
+- `scripts/write-guard.mjs` enforces both in the commit-msg hook and in CI, and
+  refuses names from the out-of-repo word list (`~/.claude/deny-words.txt`,
+  `OSS_DENY_WORDS` in CI) in edits, staged changes and messages. On this
+  repository an empty list fails rather than skips.
+
 - Before committing, run format, lint, typecheck, and unit tests. Review the diff.
 
 ### Before push (human responsibility)

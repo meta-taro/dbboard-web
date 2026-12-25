@@ -1660,7 +1660,7 @@ repository (its ADR-0198), so one fix serves both. It refuses listed words
 and attribution phrases in agent edits (Claude Code `PreToolUse`,
 `.claude/settings.json`), in the staged diff (pre-commit) and in the message
 (commit-msg). It requires a body saying why, and one `Comment intent:` line
-for every comment a commit adds. CI (`pii-scan.yml`) runs its tests, scans
+for every comment a commit adds. CI (a `write-guard` job in `ci.yml`, not the scheduled `pii-scan.yml`, which GitHub disables after a quiet spell) runs its tests, scans
 the tracked files, and checks each commit a push or pull request
 introduces, including commits made on GitHub. The word list stays outside
 the repository: `~/.claude/deny-words.txt`, and `OSS_DENY_WORDS` in CI. On
